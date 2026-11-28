@@ -4704,6 +4704,7 @@ html{overflow-y:scroll!important;scrollbar-gutter:stable!important}
     <button class="nav-btn" data-page="notes">Journal</button>
     <button class="nav-btn" data-page="about" type="button">About Us</button>
     <button class="nav-btn" data-page="contact" id="contactUsNav" type="button">Contact Us</button>
+    <button class="nav-btn" id="logoutNavBtn" type="button" hidden>Log Out</button>
     <div class="account-menu" id="accountMenu">
       <button class="nav-btn" id="accountMenuToggle" type="button" aria-expanded="false">Account ▾</button>
       <div class="account-dropdown" id="accountDropdown">
@@ -5238,7 +5239,6 @@ html{overflow-y:scroll!important;scrollbar-gutter:stable!important}
           <textarea id="profileGoal" placeholder="Write your trading goals, rules, and review notes here..."></textarea>
           <div class="actions profile-actions">
             <button class="btn primary" id="saveProfile" type="button">Save Changes</button>
-            <button class="btn secondary" id="logoutBtn" type="button">Log Out</button>
           </div>
           <p class="profile-data-note">Profile details are saved to your cloud account. Journal notes and saved backtest runs remain local to this browser.</p>
         </div>
@@ -6519,6 +6519,10 @@ $('accountMenuToggle').addEventListener('click',event=>{
     closeAccountDropdown();
     if(typeof window.showNabilPage==='function') window.showNabilPage('account');
     if(typeof window.showNabilAccountPage==='function') window.showNabilAccountPage('profile');
+    const mobileNav=document.querySelector('.site-nav');
+    const mobileToggle=document.getElementById('appMenuToggle');
+    if(mobileNav)mobileNav.classList.remove('app-menu-open');
+    if(mobileToggle){mobileToggle.setAttribute('aria-expanded','false');mobileToggle.setAttribute('aria-label','Open navigation menu');mobileToggle.textContent='☰';}
     return;
   }
   const dropdown=$('accountDropdown');
