@@ -91,7 +91,7 @@
   }
 
   function setAuthButtonsBusy(busy) {
-    ['createAccountBtn', 'loginBtn', 'saveProfile', 'logoutBtn'].forEach(id => {
+    ['createAccountBtn', 'loginBtn', 'saveProfile', 'logoutNavBtn'].forEach(id => {
       const button = $(id);
       if (button) button.disabled = !!busy;
     });
@@ -107,6 +107,8 @@
       toggle.setAttribute('aria-expanded', 'false');
     }
     if (dropdown) dropdown.classList.remove('open');
+    const logoutButton = $('logoutNavBtn');
+    if (logoutButton) logoutButton.hidden = !signedIn;
     document.querySelectorAll('[data-account-page="create"],[data-account-page="login"]').forEach(button => {
       button.hidden = !!signedIn;
     });
@@ -509,7 +511,7 @@
     $('createAccountBtn')?.addEventListener('click', createAccount);
     $('loginBtn')?.addEventListener('click', login);
     $('saveProfile')?.addEventListener('click', saveProfile);
-    $('logoutBtn')?.addEventListener('click', logout);
+    $('logoutNavBtn')?.addEventListener('click', logout);
     $('avatarUpload')?.addEventListener('change', () => {
       const file = $('avatarUpload').files?.[0];
       if (!file || !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) {
