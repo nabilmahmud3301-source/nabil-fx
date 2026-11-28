@@ -8382,7 +8382,7 @@ document.addEventListener('click', function(event) {
   });
   nav.addEventListener('click',function(e){
     const target=e.target instanceof Element?e.target:null;
-    if(target&&target.closest('[data-page], [data-account-page]'))setMenu(false);
+    if(target&&target.closest('[data-page], [data-account-page], #logoutNavBtn'))setMenu(false);
   });
   document.addEventListener('click',function(e){
     if(!nav.contains(e.target)&&!toggle.contains(e.target))setMenu(false);
